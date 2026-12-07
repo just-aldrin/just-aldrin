@@ -1,17 +1,10 @@
 # Aldrin E. Bansuelo
 
-**Full-stack developer and data analyst**\
+![Aldrin Bansuelo at GitHub. Full-Stack Developer working with TypeScript, React, Rust, PHP, and SQL. Currently building web applications and websites.](assets/profile-card.svg)
+
 Information Systems student at WVSU
 
 I build accessible software and use data to help people understand how their systems are performing.
-
-```text
-+--------------------------+
-| >_                  #    |
-|             #   #   #    |
-|         #   #   #   #    |
-+--------------------------+
-```
 
 ## Selected Work
 
@@ -21,11 +14,25 @@ My thesis project tracks financial assistance and compliance for MSMEs in the DO
 
 **Stack** · Tauri v2, React, TypeScript, Supabase, Twilio
 
-[View ASENXO repository](https://github.com/just-aldrin/ASENXO-WEB_Fork)
+[ASENXO repository](https://github.com/just-aldrin/ASENXO-WEB_Fork)
 
-- [Ready-Up Recipes](https://github.com/just-aldrin/Ready-up-Recipes) · Recipe and ingredient inventory.
-- [ShotConnect](https://github.com/just-aldrin/ShotConnect) · Booking platform for freelance photographers.
-- [Analytics Dashboard](https://github.com/just-aldrin/Analytics_Dashboard) · Dataset exploration and visualization.
+### Foreal Solutions
+
+Studio website for a student-led technology startup at WVSU, showcasing its work and mission.
+
+[Foreal Solutions repository](https://github.com/just-aldrin/Foreal-Solutions) · [Live site](https://foreal-solutions.vercel.app)
+
+### Kapeburak
+
+Online storefront for an Iloilo coffee shop, with a browsable menu and guest ordering for pickup or local delivery.
+
+[Kapeburak repository](https://github.com/just-aldrin/Kapeburak) · [Live site](https://kapeburak-iloilo.vercel.app)
+
+### Mang Kapi Ta
+
+Specialty coffee storefront with pickup ordering and coffee cart reservations for events.
+
+[Live site](https://mang-kapi-ta.vercel.app) · [Mang Kapi Ta repository (private)](https://github.com/just-aldrin/Mang-Kapi-Ta)
 
 ## Tools and Methods
 

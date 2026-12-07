@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="228"
+     viewBox="0 0 792 228" role="img" aria-labelledby="card-title card-description">
+  <title id="card-title">Aldrin Bansuelo's terminal profile</title>
+  <desc id="card-description">Full-Stack Developer. Stack: TypeScript / React / Rust / PHP / SQL. Focus: Currently building web applications and websites.</desc>
+  <style>
+    text { font-family: 'Fira Code', 'JetBrains Mono', monospace; }
+    .window-title { fill: #8b949e; font-size: 13px; }
+    .art { font-size: 12px; }
+    .art-frame { fill: #8b949e; }
+    .art-accent { fill: #7ee787; }
+    .art-prompt { fill: #d2a8ff; }
+    .identity { fill: #7ee787; font-size: 23px; font-weight: 700; }
+    .host { fill: #8b949e; }
+    .label { fill: #79c0ff; font-size: 16px; font-weight: 700; }
+    .value { fill: #e6edf3; font-size: 16px; }
+    .cursor {
+      fill: #7ee787;
+      animation: blink 1.7s step-end infinite;
+    }
+    @keyframes blink {
+      0% { opacity: 1; }
+      55% { opacity: 0.2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="791" height="227" rx="12" fill="#0d1117" stroke="#30363d" />
+  <path d="M 12.5 1 H 779.5 A 11.5 11.5 0 0 1 791 12.5 V 38 H 1 V 12.5 A 11.5 11.5 0 0 1 12.5 1 Z"
+        fill="#161b22" />
+  <path d="M 1 38.5 H 791 M 225.5 58 V 206" fill="none" stroke="#30363d" />
+  <g aria-hidden="true">
+    <circle cx="21" cy="19" r="4" fill="#ff7b72" />
+    <circle cx="35" cy="19" r="4" fill="#e3b341" />
+    <circle cx="49" cy="19" r="4" fill="#7ee787" />
+    <text class="window-title" x="68" y="24">~/profile</text>
+  </g>
+  <g class="art" aria-hidden="true">
+    <text class="art-frame" x="27" y="68">+-----------------------+</text>
+    <text class="art-frame" x="27" y="84">|&#160;o&#160;o&#160;o&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
+    <text class="art-frame" x="27" y="100">+-----------------------+</text>
+    <text class="art-frame" x="27" y="116">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
+    <text class="art-accent" x="27" y="132">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&lt;&#160;/&#160;&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
+    <text class="art-frame" x="27" y="148">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
+    <text class="art-prompt" x="27" y="164">|&#160;&#160;&gt;&#160;_&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
+    <text class="art-frame" x="27" y="180">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
+    <text class="art-frame" x="27" y="196">+-----------------------+</text>
+  </g>
+  <g>
+    <text class="identity" x="250" y="80">[Aldrin Bansuelo]<tspan class="host">@github</tspan><tspan class="cursor">_</tspan></text>
+    <path d="M 250 93.5 H 769" stroke="#30363d" stroke-dasharray="3 4" />
+    <text class="label" x="250" y="117">Role</text>
+    <text class="value" x="314" y="117">Full-Stack Developer</text>
+    <text class="label" x="250" y="144">Stack</text>
+    <text class="value" x="314" y="144">TypeScript / React / Rust / PHP / SQL</text>
+    <text class="label" x="250" y="171">Focus</text>
+    <text class="value" x="314" y="171">Currently building web applications and websites</text>
+  </g>
+  <g aria-hidden="true">
+    <rect x="250" y="190" width="17" height="12" rx="2" fill="#484f58" />
+    <rect x="272" y="190" width="17" height="12" rx="2" fill="#ff7b72" />
+    <rect x="294" y="190" width="17" height="12" rx="2" fill="#7ee787" />
+    <rect x="316" y="190" width="17" height="12" rx="2" fill="#e3b341" />
+    <rect x="338" y="190" width="17" height="12" rx="2" fill="#79c0ff" />
+    <rect x="360" y="190" width="17" height="12" rx="2" fill="#d2a8ff" />
+    <rect x="382" y="190" width="17" height="12" rx="2" fill="#76e3ea" />
+    <rect x="404" y="190" width="17" height="12" rx="2" fill="#e6edf3" />
+  </g>
+</svg>
