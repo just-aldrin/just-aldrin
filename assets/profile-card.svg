@@ -1,69 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="792" height="228"
-     viewBox="0 0 792 228" role="img" aria-labelledby="card-title card-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="402"
+     viewBox="0 0 900 402" role="img" aria-labelledby="card-title card-description">
   <title id="card-title">Aldrin Bansuelo's terminal profile</title>
-  <desc id="card-description">Full-Stack Developer. Stack: TypeScript / React / Rust / PHP / SQL. Focus: Currently building web applications and websites.</desc>
+  <desc id="card-description">Full-Stack Developer. Information Systems student at WVSU. Stack: TypeScript / React / Rust / PHP / SQL. Currently building web applications and websites. Selected work: ASENXO, Foreal Solutions, Kapeburak, and Mang Kapi Ta.</desc>
   <style>
-    text { font-family: 'Fira Code', 'JetBrains Mono', monospace; }
-    .window-title { fill: #8b949e; font-size: 13px; }
-    .art { font-size: 12px; }
-    .art-frame { fill: #8b949e; }
-    .art-accent { fill: #7ee787; }
-    .art-prompt { fill: #d2a8ff; }
-    .identity { fill: #7ee787; font-size: 23px; font-weight: 700; }
-    .host { fill: #8b949e; }
-    .label { fill: #79c0ff; font-size: 16px; font-weight: 700; }
-    .value { fill: #e6edf3; font-size: 16px; }
+    text {
+      font-family: 'Fira Code', 'JetBrains Mono', monospace;
+      font-variant-ligatures: none;
+    }
+    .identity { fill: #dbe7ef; font-size: 18px; }
+    .host { fill: #a7cde8; }
+    .section { fill: #c2cbd4; font-size: 16px; }
+    .rule { fill: none; stroke: #59636e; stroke-width: 1; }
+    .field { font-size: 16px; }
+    .label { fill: #f1ad76; }
+    .leader { fill: #737f8b; }
+    .value { fill: #b6dbf5; }
+    .portrait-row {
+      fill: #d6e0e8;
+      font-size: 14px;
+      opacity: 0.78;
+      animation: portrait-sweep 7.4s ease-in-out infinite;
+    }
     .cursor {
-      fill: #7ee787;
-      animation: blink 1.7s step-end infinite;
+      fill: #f1ad76;
+      animation: blink 1.65s step-end infinite;
+    }
+    @keyframes portrait-sweep {
+      0%, 27%, 100% { opacity: 0.78; }
+      13% { opacity: 1; }
     }
     @keyframes blink {
-      0% { opacity: 1; }
-      55% { opacity: 0.2; }
+      0%, 100% { opacity: 1; }
+      56% { opacity: 0.2; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cursor { animation: none; }
+      .cursor, .portrait-row { animation: none; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="791" height="227" rx="12" fill="#0d1117" stroke="#30363d" />
-  <path d="M 12.5 1 H 779.5 A 11.5 11.5 0 0 1 791 12.5 V 38 H 1 V 12.5 A 11.5 11.5 0 0 1 12.5 1 Z"
-        fill="#161b22" />
-  <path d="M 1 38.5 H 791 M 225.5 58 V 206" fill="none" stroke="#30363d" />
+  <rect x="0.5" y="0.5" width="899" height="401" rx="14" fill="#0d1117" stroke="#30363d" />
+  <rect x="7" y="7" width="886" height="388" rx="10" fill="#181e24" />
+  <path d="M 300.5 23 V 379" stroke="#30363d" />
   <g aria-hidden="true">
-    <circle cx="21" cy="19" r="4" fill="#ff7b72" />
-    <circle cx="35" cy="19" r="4" fill="#e3b341" />
-    <circle cx="49" cy="19" r="4" fill="#7ee787" />
-    <text class="window-title" x="68" y="24">~/profile</text>
-  </g>
-  <g class="art" aria-hidden="true">
-    <text class="art-frame" x="27" y="68">+-----------------------+</text>
-    <text class="art-frame" x="27" y="84">|&#160;o&#160;o&#160;o&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
-    <text class="art-frame" x="27" y="100">+-----------------------+</text>
-    <text class="art-frame" x="27" y="116">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
-    <text class="art-accent" x="27" y="132">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&lt;&#160;/&#160;&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
-    <text class="art-frame" x="27" y="148">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
-    <text class="art-prompt" x="27" y="164">|&#160;&#160;&gt;&#160;_&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
-    <text class="art-frame" x="27" y="180">|&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;|</text>
-    <text class="art-frame" x="27" y="196">+-----------------------+</text>
+    <text class="portrait-row" x="29" y="34.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 0ms">@@@:&#160;;(,```&#160;.&#160;&#160;.&#160;|@,&#160;.&#160;&#160;&#160;&#160;&#160;&#160;&#160;.&#160;&#160;&#160;&#160;&#160;</text>
+    <text class="portrait-row" x="29" y="48.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 75ms">=@@/&#160;`!:&#160;`&#x27;.&#160;&#160;&#160;&#160;.&#x27;`&#x27;&#160;.&#160;&#160;&#160;&#160;&#160;&#160;/@.&#160;&#160;.&#160;</text>
+    <text class="portrait-row" x="29" y="63.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 150ms">.#@@;):x@x.,!!//()))!&#160;&#160;&#160;.&#160;.&#160;,/&#x27;&#160;&#160;&#160;&#160;</text>
+    <text class="portrait-row" x="29" y="77.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 225ms">&#160;*@#(@@=@+`,*#=)/;/)=+`&#160;`)&#x27;&#160;.&#160;`&#x27;&#x27;&#x27;&#160;</text>
+    <text class="portrait-row" x="29" y="92.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 300ms">&#160;&#160;&#160;`:+*&#x27;.&#160;&#160;@@#!;;,&#x27;,,x)&#160;;@&#x27;&#160;.&#160;`&#x27;,.&#160;</text>
+    <text class="portrait-row" x="29" y="106.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 375ms">`&#160;&#160;&#x27;&#x27;&#x27;``&#x27;&#x27;.=@|,::;::,(@@!&#160;::`;|&#x27;.&#160;&#160;</text>
+    <text class="portrait-row" x="29" y="121.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 450ms">&#160;&#160;`..&#x27;`&#160;`...x|:!,:,;&#x27;|#@/`@@!@@```+</text>
+    <text class="portrait-row" x="29" y="135.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 525ms">&#160;.&#160;.&#160;.&#160;&#160;&#160;...*=,:;,:&#x27;:=(..```&#x27;!!&#x27;&#x27;&#x27;=</text>
+    <text class="portrait-row" x="29" y="150.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 600ms">...&#160;&#160;&#160;&#160;&#160;.&#160;&#160;`,%+::::;!*;..`..&#160;&#160;&#160;&#160;`.&#160;</text>
+    <text class="portrait-row" x="29" y="164.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 675ms">&#160;&#160;&#160;.&#160;&#160;.&#160;&#160;&#160;&#160;&#160;&#160;:*);;&#x27;!x)&#160;&#160;.&#160;.&#160;&#160;.`.&#160;..</text>
+    <text class="portrait-row" x="29" y="179.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 750ms">&#x27;.&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.:%(,;:!x,&#160;&#160;&#160;&#160;&#160;..&#160;&#160;&#160;&#160;``</text>
+    <text class="portrait-row" x="29" y="193.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 825ms">!/:`.&#160;.&#160;&#160;,@=!=*;:,::=*+(;:&#160;;!&#160;&#160;&#160;`&#160;:</text>
+    <text class="portrait-row" x="29" y="208.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 900ms">,`:)&#x27;&#160;``|*#x=(;;:&#x27;,&#x27;&#x27;;;/+=);``&#160;&#160;&#160;&#160;`</text>
+    <text class="portrait-row" x="29" y="222.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 975ms">,`&#160;&#160;&#x27;&#x27;&#x27;,)%*|!;;;;;,,,,::,:+=;&#x27;&#x27;;,;!</text>
+    <text class="portrait-row" x="29" y="237.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1050ms">`&#160;`.&#160;&#160;`)%|!:;,;;,,&#x27;:,,&#x27;:,``+x!:;!//</text>
+    <text class="portrait-row" x="29" y="251.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1125ms">&#160;&#160;.&#160;&#160;&#160;,=/!!;;;:;,;;::,&#x27;:,:,,*+,`,&#x27;,</text>
+    <text class="portrait-row" x="29" y="266.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1200ms">&#160;.&#160;&#160;&#160;.++!|;!!,;,:;,,&#x27;,,,,:,`|=/:,,;</text>
+    <text class="portrait-row" x="29" y="280.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1275ms">``&#x27;,.(@|:;:!::!:;;::,;,::&#x27;,&#x27;,)@)+/)</text>
+    <text class="portrait-row" x="29" y="295.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1350ms">&#x27;,,,,x=:!|;!;:::;::&#x27;,:&#x27;&#x27;,`&#x27;&#x27;;=@(/|(</text>
+    <text class="portrait-row" x="29" y="309.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1425ms">`::,:+#/(;!,,::;,:,,:,;&#x27;,:;(%#*!;,&#x27;</text>
+    <text class="portrait-row" x="29" y="324.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1500ms">````&#x27;,)*x|;:!;;;:::;:,&#x27;::&#x27;;=;&#x27;``...</text>
+    <text class="portrait-row" x="29" y="338.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1575ms">&#160;&#160;&#160;&#160;.&#160;.`x!:!;:;:;,;:&#x27;,:,&#x27;,,=&#x27;&#160;&#160;&#160;&#160;.&#160;</text>
+    <text class="portrait-row" x="29" y="353.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1650ms">.&#160;&#160;&#160;`..:x!:;!:;!;,,;;&#x27;:&#x27;,&#x27;,=``&#160;`&#160;&#160;`</text>
+    <text class="portrait-row" x="29" y="367.5" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1725ms">&#160;``..`&#160;|x:;,:!,:,;,&#x27;:,,,,,,*&#x27;&#160;.`&#160;&#160;.</text>
+    <text class="portrait-row" x="29" y="382.0" textLength="252" lengthAdjust="spacingAndGlyphs" style="animation-delay: 1800ms">&#160;&#160;``.&#160;`|#())(+/(/(()/|(((!/x&#x27;&#160;`````</text>
   </g>
   <g>
-    <text class="identity" x="250" y="80">[Aldrin Bansuelo]<tspan class="host">@github</tspan><tspan class="cursor">_</tspan></text>
-    <path d="M 250 93.5 H 769" stroke="#30363d" stroke-dasharray="3 4" />
-    <text class="label" x="250" y="117">Role</text>
-    <text class="value" x="314" y="117">Full-Stack Developer</text>
-    <text class="label" x="250" y="144">Stack</text>
-    <text class="value" x="314" y="144">TypeScript / React / Rust / PHP / SQL</text>
-    <text class="label" x="250" y="171">Focus</text>
-    <text class="value" x="314" y="171">Currently building web applications and websites</text>
+    <text class="identity" x="318" y="36">[Aldrin Bansuelo]<tspan class="host">@github</tspan><tspan class="cursor">_</tspan></text>
+    <path class="rule" d="M 606 31.5 H 870" />
+    <text class="field" x="318" y="63" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Role:</tspan><tspan class="leader">&#160;...................................&#160;</tspan><tspan class="value">Full-Stack Developer</tspan></text>
+    <text class="field" x="318" y="84" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Education:</tspan><tspan class="leader">&#160;.........................&#160;</tspan><tspan class="value">Information Systems, WVSU</tspan></text>
+    <text class="field" x="318" y="105" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Stack:</tspan><tspan class="leader">&#160;.................&#160;</tspan><tspan class="value">TypeScript / React / Rust / PHP / SQL</tspan></text>
+    <text class="field" x="318" y="126" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Focus:</tspan><tspan class="leader">&#160;......&#160;</tspan><tspan class="value">Currently building web applications and websites</tspan></text>
+    <text class="section" x="318" y="163">- Selected Work</text>
+<path class="rule" d="M 471 159 H 870" />
+    <text class="field" x="318" y="188" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Thesis:</tspan><tspan class="leader">&#160;..............................&#160;</tspan><tspan class="value">ASENXO / DOST SETUP 4.0</tspan></text>
+    <text class="field" x="318" y="209" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Studio:</tspan><tspan class="leader">&#160;.....................................&#160;</tspan><tspan class="value">Foreal Solutions</tspan></text>
+    <text class="field" x="318" y="230" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Storefronts:</tspan><tspan class="leader">&#160;........................&#160;</tspan><tspan class="value">Kapeburak / Mang Kapi Ta</tspan></text>
+    <text class="section" x="318" y="267">- Contact</text>
+<path class="rule" d="M 417 263 H 870" />
+    <text class="field" x="318" y="292" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">GitHub:</tspan><tspan class="leader">&#160;.........................................&#160;</tspan><tspan class="value">@just-aldrin</tspan></text>
+    <text class="field" x="318" y="313" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">LinkedIn:</tspan><tspan class="leader">&#160;....................................&#160;</tspan><tspan class="value">Aldrin Bansuelo</tspan></text>
+    <text class="field" x="318" y="334" textLength="552" lengthAdjust="spacingAndGlyphs"><tspan class="leader">.&#160;</tspan><tspan class="label">Location:</tspan><tspan class="leader">&#160;..............................&#160;</tspan><tspan class="value">Santa Barbara, Iloilo</tspan></text>
   </g>
   <g aria-hidden="true">
-    <rect x="250" y="190" width="17" height="12" rx="2" fill="#484f58" />
-    <rect x="272" y="190" width="17" height="12" rx="2" fill="#ff7b72" />
-    <rect x="294" y="190" width="17" height="12" rx="2" fill="#7ee787" />
-    <rect x="316" y="190" width="17" height="12" rx="2" fill="#e3b341" />
-    <rect x="338" y="190" width="17" height="12" rx="2" fill="#79c0ff" />
-    <rect x="360" y="190" width="17" height="12" rx="2" fill="#d2a8ff" />
-    <rect x="382" y="190" width="17" height="12" rx="2" fill="#76e3ea" />
-    <rect x="404" y="190" width="17" height="12" rx="2" fill="#e6edf3" />
+    <rect x="318" y="362" width="15" height="11" rx="1" fill="#57606a" />
+    <rect x="338" y="362" width="15" height="11" rx="1" fill="#ff7b72" />
+    <rect x="358" y="362" width="15" height="11" rx="1" fill="#7ee787" />
+    <rect x="378" y="362" width="15" height="11" rx="1" fill="#e3b341" />
+    <rect x="398" y="362" width="15" height="11" rx="1" fill="#79c0ff" />
+    <rect x="418" y="362" width="15" height="11" rx="1" fill="#d2a8ff" />
+    <rect x="438" y="362" width="15" height="11" rx="1" fill="#76e3ea" />
+    <rect x="458" y="362" width="15" height="11" rx="1" fill="#e6edf3" />
   </g>
 </svg>

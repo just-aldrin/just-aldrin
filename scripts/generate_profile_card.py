@@ -1,4 +1,4 @@
-"""Generate the SVG terminal card embedded in the profile README."""
+"""Generate the animated terminal card embedded in the profile README."""
 
 from html import escape
 from pathlib import Path
@@ -11,90 +11,145 @@ ROLE = "Full-Stack Developer"
 STACK = "TypeScript / React / Rust / PHP / SQL"
 FOCUS = "Currently building web applications and websites"
 
-TERMINAL_ART = (
-    ("art-frame", "+-----------------------+"),
-    ("art-frame", "| o o o                 |"),
-    ("art-frame", "+-----------------------+"),
-    ("art-frame", "|                       |"),
-    ("art-accent", "|         < / >         |"),
-    ("art-frame", "|                       |"),
-    ("art-prompt", "|  > _                  |"),
-    ("art-frame", "|                       |"),
-    ("art-frame", "+-----------------------+"),
+DETAIL_X = 318
+DETAIL_RIGHT = 870
+DETAIL_COLUMNS = 64
+
+# ASCII conversion of Aldrin's public GitHub avatar.
+PORTRAIT = (
+    "@@@: ;(,``` .  . |@, .       .",
+    "=@@/ `!: `'.    .'`' .      /@.  .",
+    ".#@@;):x@x.,!!//()))!   . . ,/'",
+    " *@#(@@=@+`,*#=)/;/)=+` `)' . `'''",
+    "   `:+*'.  @@#!;;,',,x) ;@' . `',.",
+    "`  '''``''.=@|,::;::,(@@! ::`;|'.",
+    "  `..'` `...x|:!,:,;'|#@/`@@!@@```+",
+    " . . .   ...*=,:;,:':=(..```'!!'''=",
+    "...     .  `,%+::::;!*;..`..    `.",
+    "   .  .      :*);;'!x)  . .  .`. ..",
+    "'.          .:%(,;:!x,     ..    ``",
+    "!/:`. .  ,@=!=*;:,::=*+(;: ;!   ` :",
+    ",`:)' ``|*#x=(;;:','';;/+=);``    `",
+    ",`  ''',)%*|!;;;;;,,,,::,:+=;'';,;!",
+    "` `.  `)%|!:;,;;,,':,,':,``+x!:;!//",
+    "  .   ,=/!!;;;:;,;;::,':,:,,*+,`,',",
+    " .   .++!|;!!,;,:;,,',,,,:,`|=/:,,;",
+    "``',.(@|:;:!::!:;;::,;,::',',)@)+/)",
+    "',,,,x=:!|;!;:::;::',:'',`'';=@(/|(",
+    "`::,:+#/(;!,,::;,:,,:,;',:;(%#*!;,'",
+    "````',)*x|;:!;;;:::;:,'::';=;'``...",
+    "    . .`x!:!;:;:;,;:',:,',,='    .",
+    ".   `..:x!:;!:;!;,,;;':',',=`` `  `",
+    " ``..` |x:;,:!,:,;,':,,,,,,*' .`  .",
+    "  ``. `|#())(+/(/(()/|(((!/x' `````",
 )
 
 PALETTE = (
-    "#484f58", "#ff7b72", "#7ee787", "#e3b341",
+    "#57606a", "#ff7b72", "#7ee787", "#e3b341",
     "#79c0ff", "#d2a8ff", "#76e3ea", "#e6edf3",
 )
 
 
+def terminal_field(label: str, value: str, y: int) -> str:
+    """Fill the remaining columns with dots so the values share a right edge."""
+    dots = "." * (DETAIL_COLUMNS - len(label) - len(value) - 5)
+    return (
+        f'<text class="field" x="{DETAIL_X}" y="{y}" '
+        f'textLength="{DETAIL_RIGHT - DETAIL_X}" lengthAdjust="spacingAndGlyphs">'
+        f'<tspan class="leader">.&#160;</tspan><tspan class="label">{escape(label)}:</tspan>'
+        f'<tspan class="leader">&#160;{dots}&#160;</tspan>'
+        f'<tspan class="value">{escape(value)}</tspan></text>'
+    )
+
+
+def section_title(title: str, y: int) -> str:
+    """Continue the section title with a horizontal rule."""
+    rule_x = DETAIL_X + (len(title) + 4) * 9
+    return (
+        f'<text class="section" x="{DETAIL_X}" y="{y}">- {escape(title)}</text>\n'
+        f'<path class="rule" d="M {rule_x} {y - 4} H {DETAIL_RIGHT}" />'
+    )
+
+
 def build_svg() -> str:
-    """Render the card with fixed coordinates for consistent scaling."""
-    # SVG image renderers can collapse spaces inside text nodes.
-    art = "\n".join(
-        f'    <text class="{style}" x="27" y="{68 + index * 16}">'
-        f'{escape(line).replace(" ", "&#160;")}</text>'
-        for index, (style, line) in enumerate(TERMINAL_ART)
+    """Render the text on a fixed grid for reliable scaling as an SVG image."""
+    # Non-breaking spaces preserve the art when GitHub displays the SVG as an image.
+    portrait_columns = max(map(len, PORTRAIT))
+    portrait = "\n".join(
+        f'    <text class="portrait-row" x="29" y="{34 + index * 14.5}" '
+        f'textLength="252" lengthAdjust="spacingAndGlyphs" '
+        f'style="animation-delay: {index * 75}ms">'
+        f'{escape(line.ljust(portrait_columns)).replace(" ", "&#160;")}</text>'
+        for index, line in enumerate(PORTRAIT)
     )
-    info = "\n".join(
-        f'    <text class="label" x="250" y="{y}">{label}</text>\n'
-        f'    <text class="value" x="314" y="{y}">{escape(value)}</text>'
-        for label, value, y in (
-            ("Role", ROLE, 117),
-            ("Stack", STACK, 144),
-            ("Focus", FOCUS, 171),
-        )
-    )
+    details = "\n    ".join((
+        terminal_field("Role", ROLE, 63),
+        terminal_field("Education", "Information Systems, WVSU", 84),
+        terminal_field("Stack", STACK, 105),
+        terminal_field("Focus", FOCUS, 126),
+        section_title("Selected Work", 163),
+        terminal_field("Thesis", "ASENXO / DOST SETUP 4.0", 188),
+        terminal_field("Studio", "Foreal Solutions", 209),
+        terminal_field("Storefronts", "Kapeburak / Mang Kapi Ta", 230),
+        section_title("Contact", 267),
+        terminal_field("GitHub", "@just-aldrin", 292),
+        terminal_field("LinkedIn", NAME, 313),
+        terminal_field("Location", "Santa Barbara, Iloilo", 334),
+    ))
     palette = "\n".join(
-        f'    <rect x="{250 + index * 22}" y="190" width="17" height="12" rx="2" fill="{color}" />'
+        f'    <rect x="{DETAIL_X + index * 20}" y="362" width="15" height="11" rx="1" fill="{color}" />'
         for index, color in enumerate(PALETTE)
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="792" height="228"
-     viewBox="0 0 792 228" role="img" aria-labelledby="card-title card-description">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="402"
+     viewBox="0 0 900 402" role="img" aria-labelledby="card-title card-description">
   <title id="card-title">{escape(NAME)}'s terminal profile</title>
-  <desc id="card-description">{escape(ROLE)}. Stack: {escape(STACK)}. Focus: {escape(FOCUS)}.</desc>
+  <desc id="card-description">{escape(ROLE)}. Information Systems student at WVSU. Stack: {escape(STACK)}. {escape(FOCUS)}. Selected work: ASENXO, Foreal Solutions, Kapeburak, and Mang Kapi Ta.</desc>
   <style>
-    text {{ font-family: 'Fira Code', 'JetBrains Mono', monospace; }}
-    .window-title {{ fill: #8b949e; font-size: 13px; }}
-    .art {{ font-size: 12px; }}
-    .art-frame {{ fill: #8b949e; }}
-    .art-accent {{ fill: #7ee787; }}
-    .art-prompt {{ fill: #d2a8ff; }}
-    .identity {{ fill: #7ee787; font-size: 23px; font-weight: 700; }}
-    .host {{ fill: #8b949e; }}
-    .label {{ fill: #79c0ff; font-size: 16px; font-weight: 700; }}
-    .value {{ fill: #e6edf3; font-size: 16px; }}
+    text {{
+      font-family: 'Fira Code', 'JetBrains Mono', monospace;
+      font-variant-ligatures: none;
+    }}
+    .identity {{ fill: #dbe7ef; font-size: 18px; }}
+    .host {{ fill: #a7cde8; }}
+    .section {{ fill: #c2cbd4; font-size: 16px; }}
+    .rule {{ fill: none; stroke: #59636e; stroke-width: 1; }}
+    .field {{ font-size: 16px; }}
+    .label {{ fill: #f1ad76; }}
+    .leader {{ fill: #737f8b; }}
+    .value {{ fill: #b6dbf5; }}
+    .portrait-row {{
+      fill: #d6e0e8;
+      font-size: 14px;
+      opacity: 0.78;
+      animation: portrait-sweep 7.4s ease-in-out infinite;
+    }}
     .cursor {{
-      fill: #7ee787;
-      animation: blink 1.7s step-end infinite;
+      fill: #f1ad76;
+      animation: blink 1.65s step-end infinite;
+    }}
+    @keyframes portrait-sweep {{
+      0%, 27%, 100% {{ opacity: 0.78; }}
+      13% {{ opacity: 1; }}
     }}
     @keyframes blink {{
-      0% {{ opacity: 1; }}
-      55% {{ opacity: 0.2; }}
+      0%, 100% {{ opacity: 1; }}
+      56% {{ opacity: 0.2; }}
     }}
     @media (prefers-reduced-motion: reduce) {{
-      .cursor {{ animation: none; }}
+      .cursor, .portrait-row {{ animation: none; }}
     }}
   </style>
-  <rect x="0.5" y="0.5" width="791" height="227" rx="12" fill="#0d1117" stroke="#30363d" />
-  <path d="M 12.5 1 H 779.5 A 11.5 11.5 0 0 1 791 12.5 V 38 H 1 V 12.5 A 11.5 11.5 0 0 1 12.5 1 Z"
-        fill="#161b22" />
-  <path d="M 1 38.5 H 791 M 225.5 58 V 206" fill="none" stroke="#30363d" />
+  <rect x="0.5" y="0.5" width="899" height="401" rx="14" fill="#0d1117" stroke="#30363d" />
+  <rect x="7" y="7" width="886" height="388" rx="10" fill="#181e24" />
+  <path d="M 300.5 23 V 379" stroke="#30363d" />
   <g aria-hidden="true">
-    <circle cx="21" cy="19" r="4" fill="#ff7b72" />
-    <circle cx="35" cy="19" r="4" fill="#e3b341" />
-    <circle cx="49" cy="19" r="4" fill="#7ee787" />
-    <text class="window-title" x="68" y="24">~/profile</text>
-  </g>
-  <g class="art" aria-hidden="true">
-{art}
+{portrait}
   </g>
   <g>
-    <text class="identity" x="250" y="80">[{escape(NAME)}]<tspan class="host">@github</tspan><tspan class="cursor">_</tspan></text>
-    <path d="M 250 93.5 H 769" stroke="#30363d" stroke-dasharray="3 4" />
-{info}
+    <text class="identity" x="{DETAIL_X}" y="36">[{escape(NAME)}]<tspan class="host">@github</tspan><tspan class="cursor">_</tspan></text>
+    <path class="rule" d="M 606 31.5 H {DETAIL_RIGHT}" />
+    {details}
   </g>
   <g aria-hidden="true">
 {palette}
